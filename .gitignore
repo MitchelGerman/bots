@@ -1,0 +1,52 @@
+# Environment variables
+.env
+*.env
+BACKEND/.env
+BACKEND/*.env
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+BACKEND/earnings.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+dashboard.log
+*.log.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Playwright
+.playwright/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Credentials and sensitive data
+*credentials*
+*secrets*
+*password*
+*api_key*
+

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💰 Passive Income Bot - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card .label {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card .value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .control-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .control-panel h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-running {
+            background: #38ef7d;
+            box-shadow: 0 0 10px #38ef7d;
+        }
+        
+        .status-stopped {
+            background: #f5576c;
+        }
+        
+        .streams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stream-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .stream-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .stream-card .earnings {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #38ef7d;
+            margin: 10px 0;
+        }
+        
+        .stream-card .tasks {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .logs-panel {
+            background: #1e1e1e;
+            border-radius: 15px;
+            padding: 20px;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+        
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 5px;
+        }
+        
+        .log-entry.success {
+            color: #44ff44;
+        }
+        
+        .log-entry.error {
+            color: #ff4444;
+        }
+        
+        .log-entry.info {
+            color: #00ff00;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💰 Passive Income Bot Dashboard</h1>
+            <p>Manage your automated income generation</p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="label">Today's Earnings</div>
+                <div class="value" id="todayEarnings">$0.00</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">This Week</div>
+                <div class="value" id="weeklyEarnings">$0.00</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">This Month</div>
+                <div class="value" id="monthlyEarnings">$0.00</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Bot Status</div>
+                <div class="value" style="font-size: 1.2em;">
+                    <span class="status-indicator" id="statusIndicator"></span>
+                    <span id="statusText">Stopped</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="control-panel">
+            <h2>🎮 Control Panel</h2>
+            <div class="button-group">
+                <button class="btn btn-success" onclick="startBot()" id="startBtn">
+                    ▶️ Start Bot
+                </button>
+                <button class="btn btn-danger" onclick="stopBot()" id="stopBtn" disabled>
+                    ⏹️ Stop Bot
+                </button>
+                <button class="btn btn-warning" onclick="maximizeEarnings()" id="maximizeBtn">
+                    🚀 Maximize Earnings
+                </button>
+                <button class="btn btn-primary" onclick="refreshData()">
+                    🔄 Refresh
+                </button>
+            </div>
+        </div>
+        
+        <div class="control-panel">
+            <h2>📊 Income Streams</h2>
+            <div class="streams-grid" id="streamsGrid">
+                <!-- Streams will be loaded here -->
+            </div>
+        </div>
+        
+        <div class="control-panel">
+            <h2>📝 Activity Logs</h2>
+            <div class="logs-panel" id="logsPanel">
+                <div class="log-entry info">[System] Dashboard initialized</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let refreshInterval;
+        
+        function addLog(message, type = 'info') {
+            const logs = document.getElementById('logsPanel');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logs.appendChild(entry);
+            logs.scrollTop = logs.scrollHeight;
+        }
+        
+        async function fetchEarnings() {
+            try {
+                const response = await fetch('/api/earnings');
+                const data = await response.json();
+                
+                document.getElementById('todayEarnings').textContent = `$${data.today.toFixed(2)}`;
+                document.getElementById('weeklyEarnings').textContent = `$${data.weekly.toFixed(2)}`;
+                document.getElementById('monthlyEarnings').textContent = `$${data.monthly.toFixed(2)}`;
+                
+                // Update streams
+                const streamsGrid = document.getElementById('streamsGrid');
+                streamsGrid.innerHTML = '';
+                
+                for (const [stream, info] of Object.entries(data.streams)) {
+                    const card = document.createElement('div');
+                    card.className = 'stream-card';
+                    card.innerHTML = `
+                        <h3>${stream}</h3>
+                        <div class="earnings">$${info.amount.toFixed(2)}</div>
+                        <div class="tasks">${info.count} tasks completed</div>
+                    `;
+                    streamsGrid.appendChild(card);
+                }
+            } catch (error) {
+                console.error('Error fetching earnings:', error);
+            }
+        }
+        
+        async function fetchStatus() {
+            try {
+                const response = await fetch('/api/status');
+                const data = await response.json();
+                
+                const indicator = document.getElementById('statusIndicator');
+                const statusText = document.getElementById('statusText');
+                const startBtn = document.getElementById('startBtn');
+                const stopBtn = document.getElementById('stopBtn');
+                const maximizeBtn = document.getElementById('maximizeBtn');
+                
+                if (data.running) {
+                    indicator.className = 'status-indicator status-running';
+                    statusText.textContent = 'Running';
+                    startBtn.disabled = true;
+                    stopBtn.disabled = false;
+                    maximizeBtn.disabled = true;
+                } else {
+                    indicator.className = 'status-indicator status-stopped';
+                    statusText.textContent = 'Stopped';
+                    startBtn.disabled = false;
+                    stopBtn.disabled = true;
+                    maximizeBtn.disabled = false;
+                }
+            } catch (error) {
+                console.error('Error fetching status:', error);
+            }
+        }
+        
+        async function startBot() {
+            try {
+                const response = await fetch('/api/start', { method: 'POST' });
+                const data = await response.json();
+                
+                if (data.success) {
+                    addLog('Bot started successfully', 'success');
+                    setTimeout(fetchStatus, 1000);
+                } else {
+                    addLog(`Error: ${data.message || data.error}`, 'error');
+                }
+            } catch (error) {
+                addLog(`Error starting bot: ${error.message}`, 'error');
+            }
+        }
+        
+        async function stopBot() {
+            try {
+                const response = await fetch('/api/stop', { method: 'POST' });
+                const data = await response.json();
+                
+                if (data.success) {
+                    addLog('Bot stopped', 'info');
+                    setTimeout(fetchStatus, 1000);
+                } else {
+                    addLog(`Error: ${data.message || data.error}`, 'error');
+                }
+            } catch (error) {
+                addLog(`Error stopping bot: ${error.message}`, 'error');
+            }
+        }
+        
+        async function maximizeEarnings() {
+            try {
+                const response = await fetch('/api/maximize', { method: 'POST' });
+                const data = await response.json();
+                
+                if (data.success) {
+                    addLog('Maximize earnings mode started!', 'success');
+                    setTimeout(fetchStatus, 1000);
+                } else {
+                    addLog(`Error: ${data.message || data.error}`, 'error');
+                }
+            } catch (error) {
+                addLog(`Error: ${error.message}`, 'error');
+            }
+        }
+        
+        function refreshData() {
+            fetchEarnings();
+            fetchStatus();
+            addLog('Data refreshed', 'info');
+        }
+        
+        // Auto-refresh every 5 seconds
+        refreshInterval = setInterval(() => {
+            fetchEarnings();
+            fetchStatus();
+        }, 5000);
+        
+        // Initial load
+        fetchEarnings();
+        fetchStatus();
+    </script>
+</body>
+</html>
+

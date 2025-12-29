@@ -1,0 +1,75 @@
+{
+  "income_streams": {
+    "affiliate": {
+      "enabled": true,
+      "affiliate_links": [
+        {
+          "url": "https://example.com/affiliate-link-1",
+          "commission_per_visit": 0.01,
+          "click_through": null
+        },
+        {
+          "url": "https://example.com/affiliate-link-2",
+          "commission_per_visit": 0.02,
+          "click_through": "a.product-link"
+        }
+      ],
+      "visits_per_link": 3
+    },
+    "content": {
+      "enabled": false,
+      "platforms": [
+        {
+          "name": "platform1",
+          "url": "https://example-platform.com",
+          "login_required": true,
+          "username": "your_username",
+          "password": "your_password",
+          "content": {
+            "text": "Your engaging content here...",
+            "text_selector": "textarea",
+            "submit_selector": "button[type='submit']"
+          },
+          "earnings_per_post": 0.05
+        }
+      ]
+    },
+    "data_collection": {
+      "enabled": true,
+      "collection_tasks": [
+        {
+          "url": "https://example-data-site.com",
+          "selectors": {
+            "price": ".price",
+            "title": "h1",
+            "description": ".description"
+          },
+          "value_per_point": 0.01
+        }
+      ]
+    },
+    "surveys": {
+      "enabled": false,
+      "survey_sites": [
+        {
+          "url": "https://example-survey-site.com",
+          "reward_per_survey": 0.50
+        }
+      ]
+    }
+  },
+  "schedule": {
+    "run_interval_hours": 6,
+    "run_times": [
+      "09:00",
+      "15:00",
+      "21:00"
+    ]
+  },
+  "settings": {
+    "min_delay_between_streams": 5,
+    "max_delay_between_streams": 15,
+    "headless": false
+  }
+}
+

@@ -1,0 +1,217 @@
+{
+  "income_streams": {
+    "affiliate": {
+      "enabled": true,
+      "affiliate_links": [
+        {
+          "url": "https://example.com/affiliate-link-1",
+          "commission_per_visit": 0.02,
+          "click_through": null
+        },
+        {
+          "url": "https://example.com/affiliate-link-2",
+          "commission_per_visit": 0.03,
+          "click_through": "a.product-link"
+        },
+        {
+          "url": "https://example.com/affiliate-link-3",
+          "commission_per_visit": 0.025,
+          "click_through": null
+        }
+      ],
+      "visits_per_link": 20
+    },
+    "content": {
+      "enabled": true,
+      "platforms": [
+        {
+          "name": "platform1",
+          "url": "https://example-platform.com",
+          "login_required": true,
+          "username": "your_username",
+          "password": "your_password",
+          "content": {
+            "text": "Your engaging content here...",
+            "text_selector": "textarea",
+            "submit_selector": "button[type='submit']"
+          },
+          "earnings_per_post": 0.10
+        }
+      ]
+    },
+    "data_collection": {
+      "enabled": true,
+      "collection_tasks": [
+        {
+          "url": "https://example-data-site.com",
+          "selectors": {
+            "price": ".price",
+            "title": "h1",
+            "description": ".description"
+          },
+          "value_per_point": 0.02
+        }
+      ]
+    },
+    "surveys": {
+      "enabled": true,
+      "survey_sites": [
+        {
+          "url": "https://example-survey-site.com",
+          "reward_per_survey": 0.75
+        }
+      ]
+    },
+    "ad_clicks": {
+      "enabled": true,
+      "ad_sites": [
+        {
+          "url": "https://example-ad-site.com",
+          "revenue_per_click": 0.03
+        },
+        {
+          "url": "https://another-ad-site.com",
+          "revenue_per_click": 0.025
+        }
+      ],
+      "clicks_per_site": 25
+    },
+    "micro_tasks": {
+      "enabled": true,
+      "platforms": [
+        {
+          "url": "https://mturk.amazon.com",
+          "login_required": true,
+          "username": "your_email",
+          "password": "your_password",
+          "reward_per_task": 0.15,
+          "max_tasks_per_session": 50
+        },
+        {
+          "url": "https://clickworker.com",
+          "login_required": true,
+          "username": "your_email",
+          "password": "your_password",
+          "reward_per_task": 0.12,
+          "max_tasks_per_session": 40
+        }
+      ]
+    },
+    "traffic_generation": {
+      "enabled": true,
+      "sites": [
+        {
+          "url": "https://your-monetized-site.com",
+          "revenue_per_visit": 0.015,
+          "visits_per_site": 100
+        },
+        {
+          "url": "https://another-monetized-site.com",
+          "revenue_per_visit": 0.012,
+          "visits_per_site": 80
+        }
+      ],
+      "time_on_site_seconds": 25
+    },
+    "email_verification": {
+      "enabled": true,
+      "services": [
+        {
+          "url": "https://email-verification-service.com",
+          "email": "your_email@example.com",
+          "reward_per_verification": 0.30
+        },
+        {
+          "url": "https://another-verification-service.com",
+          "email": "your_email@example.com",
+          "reward_per_verification": 0.25
+        }
+      ]
+    },
+    "video_watching": {
+      "enabled": true,
+      "platforms": [
+        {
+          "url": "https://video-platform-with-ads.com",
+          "revenue_per_video": 0.08,
+          "max_videos": 30
+        }
+      ],
+      "watch_time_seconds": 45
+    },
+    "search_engine": {
+      "enabled": true,
+      "search_engines": [
+        {
+          "url": "https://www.google.com/search",
+          "revenue_per_search": 0.015
+        },
+        {
+          "url": "https://www.bing.com/search",
+          "revenue_per_search": 0.012
+        }
+      ],
+      "searches_per_engine": 50,
+      "search_terms": [
+        "technology news", "weather forecast", "sports scores",
+        "entertainment", "business news", "health tips", "science",
+        "travel destinations", "food recipes", "fashion trends",
+        "gaming", "movies", "music", "books", "education"
+      ]
+    },
+    "app_downloads": {
+      "enabled": true,
+      "app_stores": [
+        {
+          "url": "https://play.google.com/store/apps/details",
+          "reward_per_download": 0.60,
+          "app_ids": ["app1", "app2", "app3", "app4", "app5"]
+        },
+        {
+          "url": "https://apps.apple.com/app",
+          "reward_per_download": 0.75,
+          "app_ids": ["app1", "app2", "app3"]
+        }
+      ]
+    },
+    "social_engagement": {
+      "enabled": true,
+      "platforms": [
+        {
+          "url": "https://instagram.com",
+          "login_required": true,
+          "username": "your_username",
+          "password": "your_password",
+          "revenue_per_engagement": 0.025
+        },
+        {
+          "url": "https://twitter.com",
+          "login_required": true,
+          "username": "your_username",
+          "password": "your_password",
+          "revenue_per_engagement": 0.02
+        }
+      ],
+      "engagements_per_platform": 100
+    }
+  },
+  "schedule": {
+    "run_interval_hours": 2,
+    "run_times": [
+      "08:00",
+      "10:00",
+      "12:00",
+      "14:00",
+      "16:00",
+      "18:00",
+      "20:00",
+      "22:00"
+    ]
+  },
+  "settings": {
+    "min_delay_between_streams": 3,
+    "max_delay_between_streams": 8,
+    "headless": true,
+    "max_parallel_streams": 3
+  }
+}

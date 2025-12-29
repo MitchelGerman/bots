@@ -1,0 +1,38 @@
+{
+  "bot_settings": {
+    "headless": false,
+    "default_timeout": 30000,
+    "min_delay": 1.0,
+    "max_delay": 3.0,
+    "scroll_probability": 0.3
+  },
+  "anti_detection": {
+    "randomize_user_agent": true,
+    "randomize_viewport": false,
+    "simulate_mouse_movement": true,
+    "human_typing_speed": true
+  },
+  "workflows": {
+    "example_workflow": [
+      {
+        "type": "navigate",
+        "url": "https://example.com"
+      },
+      {
+        "type": "wait",
+        "min": 2,
+        "max": 4
+      },
+      {
+        "type": "scroll",
+        "scrolls": 2
+      }
+    ]
+  }
+}
+
+
+
+
+
+

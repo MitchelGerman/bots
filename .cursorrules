@@ -1,0 +1,39 @@
+# Project Rules
+
+## Code Organization
+- Always organize files: FRONTEND first, then BACKEND, then .env files
+- Keep code clean, organized, and easy to understand
+- Use meaningful variable and function names
+- Add comments for complex logic
+
+## Automation Bot Guidelines
+- Use Playwright for web automation (better anti-detection than Selenium)
+- Always implement human-like delays and behaviors
+- Include anti-detection features in all bots
+- Test thoroughly before deployment
+- Use environment variables for sensitive data
+
+## Security
+- Never commit .env files with real credentials
+- Use .env.example as template
+- Store API keys and secrets in environment variables
+- Implement proper error handling
+
+## Best Practices
+- Use async/await for all async operations
+- Implement proper logging
+- Add retry logic for network operations
+- Use type hints where appropriate
+- Follow PEP 8 for Python code
+
+## Documentation
+- Keep README updated
+- Document all workflows and tasks
+- Include setup instructions
+- Add troubleshooting section
+
+
+
+
+
+
